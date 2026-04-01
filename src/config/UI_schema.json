@@ -1,0 +1,1391 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Combined UI Schema",
+    "type": "object",
+    "properties": {
+        "family": {
+            "type": "object",
+            "ui:layout": "tabs",
+            "tabs": [
+                {
+                    "id": "basics",
+                    "label": "Basics"
+                },
+                {
+                    "id": "residency",
+                    "label": "Residency"
+                },
+                {
+                    "id": "background",
+                    "label": "Background"
+                },
+                {
+                    "id": "members",
+                    "label": "Members List"
+                }
+            ],
+            "properties": {
+                "tabs": {
+                    "type": "object",
+                    "properties": {
+                        "basics": {
+                            "type": "object",
+                            "ui:tab": "basics",
+                            "properties": {
+                                "fields": {
+                                    "type": "object",
+                                    "ui:section": "Family Basics",
+                                    "ui:layout": "grid",
+                                    "properties": {
+                                        "family_name": {
+                                            "type": "string",
+                                            "ui:widget": "text"
+                                        },
+                                        "head_of_family": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "ui:widget": "select_member",
+                                            "ui:help": "Select member reference (member_id)"
+                                        },
+                                        "co_head_of_family": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "ui:widget": "select_member",
+                                            "ui:help": "Select member reference (member_id)"
+                                        },
+                                        "family_type": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Nuclear",
+                                                "Joint",
+                                                "Extended",
+                                                "Other"
+                                            ],
+                                            "ui:widget": "select"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "residency": {
+                            "type": "object",
+                            "ui:tab": "residency",
+                            "properties": {
+                                "fields": {
+                                    "type": "object",
+                                    "ui:section": "Family Residency",
+                                    "ui:layout": "grid",
+                                    "properties": {
+                                        "country": {
+                                            "type": "string",
+                                            "ui:widget": "geo_country_select"
+                                        },
+                                        "state_province": {
+                                            "type": "string",
+                                            "ui:widget": "geo_select",
+                                            "ui:dependsOn": "country"
+                                        },
+                                        "city_district": {
+                                            "type": "string",
+                                            "ui:widget": "geo_select",
+                                            "ui:dependsOn": "state_province"
+                                        },
+                                        "subdivision": {
+                                            "type": "string",
+                                            "ui:widget": "geo_select",
+                                            "ui:dependsOn": "city_district"
+                                        },
+                                        "locality": {
+                                            "type": "string",
+                                            "ui:widget": "geo_select",
+                                            "ui:dependsOn": "subdivision"
+                                        },
+                                        "street": {
+                                            "type": "string",
+                                            "ui:widget": "text"
+                                        },
+                                        "house": {
+                                            "type": "string",
+                                            "ui:widget": "text"
+                                        },
+                                        "years_in_area": {
+                                            "type": "number",
+                                            "ui:widget": "number"
+                                        },
+                                        "residency_type": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Owned",
+                                                "Rented",
+                                                "Other"
+                                            ],
+                                            "ui:widget": "select"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "background": {
+                            "type": "object",
+                            "ui:tab": "background",
+                            "properties": {
+                                "fields": {
+                                    "type": "object",
+                                    "ui:section": "Background Information",
+                                    "ui:layout": "grid",
+                                    "properties": {
+                                        "nation": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Pakistan"
+                                            ],
+                                            "ui:widget": "national_select"
+                                        },
+                                        "region": {
+                                            "type": "string",
+                                            "enum": [
+                                                "ISR",
+                                                "ICR",
+                                                "LCR",
+                                                "UCR",
+                                                "GR",
+                                                "HR",
+                                                "IGR",
+                                                "YPR"
+                                            ],
+                                            "ui:widget": "regional_select"
+                                        },
+                                        "local": {
+                                            "type": "string",
+                                            "ui:widget": "local_select",
+                                            "ui:dependsOn": "region",
+                                            "ui:help": "ISR-1, ISR-2, etc."
+                                        },
+                                        "ethnic_group": {
+                                            "type": "string",
+                                            "ui:widget": "ethnicity_select"
+                                        },
+                                        "languages_spoken": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "ui:widget": "language_select"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "members": {
+                            "type": "object",
+                            "ui:tab": "members",
+                            "ui:component": "linked-list",
+                            "properties": {
+                                "type": {
+                                    "const": "linked_list",
+                                    "ui:widget": "hidden"
+                                },
+                                "entity": {
+                                    "const": "member",
+                                    "ui:widget": "hidden"
+                                },
+                                "actions": {
+                                    "type": "array",
+                                    "items": {
+                                        "enum": [
+                                            "add_member",
+                                            "view_member",
+                                            "edit_member"
+                                        ]
+                                    },
+                                    "ui:widget": "hidden"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "member": {
+            "type": "object",
+            "ui:layout": "tabs",
+            "tabs": [
+                {
+                    "id": "bio",
+                    "label": "Basic Info"
+                },
+                {
+                    "id": "health",
+                    "label": "Health"
+                },
+                {
+                    "id": "education",
+                    "label": "Education"
+                },
+                {
+                    "id": "residency",
+                    "label": "Residency"
+                },
+                {
+                    "id": "community_engagement",
+                    "label": "Community"
+                },
+                {
+                    "id": "income",
+                    "label": "Income"
+                },
+                {
+                    "id": "Professional",
+                    "label": "Professional"
+                },
+                {
+                    "id": "religious_education",
+                    "label": "Religious Education"
+                }
+            ],
+            "properties": {
+                "bio": {
+                    "type": "object",
+                    "ui:tab": "bio",
+                    "ui:section": "Personal Information",
+                    "ui:layout": "card",
+                    "properties": {
+                        "first_name": {
+                            "type": "string",
+                            "ui:widget": "text"
+                        },
+                        "last_name": {
+                            "type": "string",
+                            "ui:widget": "text"
+                        },
+                        "dob": {
+                            "type": "string",
+                            "format": "date",
+                            "ui:widget": "date"
+                        },
+                        "gender": {
+                            "type": "string",
+                            "enum": [
+                                "Male",
+                                "Female",
+                                "Other"
+                            ],
+                            "ui:widget": "select"
+                        },
+                        "identification_document": {
+                            "type": "string",
+                            "enum": [
+                                "Passport",
+                                "NIC",
+                                "Other"
+                            ],
+                            "ui:widget": "select",
+                            "ui:allowCustom": true,
+                            "ui:customField": "identification_document_custom"
+                        },
+                        "identification_document_custom": {
+                            "type": "string",
+                            "ui:visibleIf": {
+                                "field": "identification_document",
+                                "equals": "Other"
+                            }
+                        },
+                        "identification_number": {
+                            "type": "string",
+                            "ui:visibleIf": {
+                                "field": "identification_document",
+                                "notEquals": "None"
+                            }
+                        }
+                    },
+                    "required": [
+                        "first_name",
+                        "last_name",
+                        "dob",
+                        "gender"
+                    ]
+                },
+                "health": {
+                    "type": "object",
+                    "ui:tab": "health",
+                    "properties": {
+                        "vitals": {
+                            "type": "object",
+                            "ui:section": "Vitals",
+                            "ui:layout": "grid",
+                            "properties": {
+                                "age": {
+                                    "type": "integer"
+                                },
+                                "blood_group": {
+                                    "type": "string",
+                                    "enum": [
+                                        "A+",
+                                        "A-",
+                                        "B+",
+                                        "B-",
+                                        "AB+",
+                                        "AB-",
+                                        "O+",
+                                        "O-"
+                                    ],
+                                    "ui:widget": "select"
+                                },
+                                "height_cm": {
+                                    "type": "number"
+                                },
+                                "weight_kg": {
+                                    "type": "number"
+                                },
+                                "bmi": {
+                                    "type": "number",
+                                    "ui:widget": "readonly",
+                                    "ui:calculated": {
+                                        "formula": "weight_kg / ((height_cm/100)^2)"
+                                    }
+                                }
+                            }
+                        },
+                        "has_health_issue": {
+                            "type": "boolean",
+                            "ui:widget": "toggle"
+                        },
+                        "diseases": {
+                            "type": "array",
+                            "ui:section": "Diseases",
+                            "ui:component": "card-list",
+                            "ui:addButtonLabel": "Add Disease",
+                            "ui:visibleIf": {
+                                "field": "has_health_issue",
+                                "equals": true
+                            },
+                            "items": {
+                                "type": "object",
+                                "ui:cardTitle": "condition_name",
+                                "properties": {
+                                    "condition_name": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Diabetes Type 1",
+                                            "Diabetes Type 2",
+                                            "Hypertension",
+                                            "Asthma",
+                                            "Arthritis",
+                                            "Heart Disease",
+                                            "Chronic Kidney Disease",
+                                            "Chronic Obstructive Pulmonary Disease (COPD)",
+                                            "Epilepsy",
+                                            "Parkinson’s Disease",
+                                            "Multiple Sclerosis",
+                                            "Cancer (Chronic/Managed)",
+                                            "Add New"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:allowCustom": true,
+                                        "ui:customField": "condition_custom"
+                                    },
+                                    "condition_custom": {
+                                        "type": "string",
+                                        "ui:visibleIf": {
+                                            "field": "condition_name",
+                                            "equals": "Add New"
+                                        }
+                                    },
+                                    "condition_status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Early",
+                                            "Stage I",
+                                            "Stage II",
+                                            "Stage III",
+                                            "Stage IV",
+                                            "End Stage",
+                                            "Mild",
+                                            "Moderate",
+                                            "Severe",
+                                            "Critical",
+                                            "Controlled",
+                                            "Uncontrolled",
+                                            "In Remission",
+                                            "Relapsed",
+                                            "Stable",
+                                            "Progressing",
+                                            "Improving",
+                                            "Unknown",
+                                            "Other"
+                                        ],
+                                        "ui:widget": "select"
+                                    },
+                                    "diagnosis_year": {
+                                        "type": "string",
+                                        "ui:widget": "select-year"
+                                    },
+                                    "diagnosis_month": {
+                                        "type": "string",
+                                        "enum": [
+                                            "January",
+                                            "February",
+                                            "March",
+                                            "April",
+                                            "May",
+                                            "June",
+                                            "July",
+                                            "August",
+                                            "September",
+                                            "October",
+                                            "November",
+                                            "December"
+                                        ],
+                                        "ui:widget": "select"
+                                    },
+                                    "ongoing_medication": {
+                                        "type": "boolean",
+                                        "ui:widget": "toggle"
+                                    }
+                                }
+                            }
+                        },
+                        "has_disability": {
+                            "type": "boolean",
+                            "ui:widget": "toggle"
+                        },
+                        "disabilities": {
+                            "type": "array",
+                            "ui:section": "Disabilities",
+                            "ui:component": "card-list",
+                            "ui:addButtonLabel": "Add Disability",
+                            "ui:visibleIf": {
+                                "field": "has_disability",
+                                "equals": true
+                            },
+                            "items": {
+                                "type": "object",
+                                "ui:cardTitle": "category",
+                                "properties": {
+                                    "category": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Physical",
+                                            "Visual",
+                                            "Hearing",
+                                            "Speech & Communication",
+                                            "Cognitive & Learning",
+                                            "Psychological",
+                                            "Neurological",
+                                            "Developmental",
+                                            "Multiple",
+                                            "Other"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:allowCustom": true,
+                                        "ui:customField": "category_custom"
+                                    },
+                                    "category_custom": {
+                                        "type": "string",
+                                        "ui:visibleIf": {
+                                            "field": "category",
+                                            "equals": "Other"
+                                        }
+                                    },
+                                    "specific_disability": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Paralysis",
+                                            "Spinal Cord Injury",
+                                            "Muscular Dystrophy",
+                                            "Cerebral Palsy",
+                                            "Amputation",
+                                            "Blindness",
+                                            "Low Vision",
+                                            "Glaucoma",
+                                            "Cataract",
+                                            "Deafness",
+                                            "Hearing Impairment",
+                                            "Stuttering",
+                                            "Aphasia",
+                                            "Speech Delay",
+                                            "Intellectual Disability",
+                                            "Dyslexia",
+                                            "Dyscalculia",
+                                            "Dysgraphia",
+                                            "Learning Disorder",
+                                            "Autism Spectrum Disorder",
+                                            "ADHD",
+                                            "Down Syndrome",
+                                            "Epilepsy",
+                                            "Parkinson’s Disease",
+                                            "Multiple Sclerosis",
+                                            "Stroke",
+                                            "Depression",
+                                            "Anxiety Disorder",
+                                            "Schizophrenia",
+                                            "Bipolar Disorder",
+                                            "Other"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:allowCustom": true,
+                                        "ui:customField": "specific_disability_custom"
+                                    },
+                                    "specific_disability_custom": {
+                                        "type": "string",
+                                        "ui:visibleIf": {
+                                            "field": "specific_disability",
+                                            "equals": "Other"
+                                        }
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Congenital",
+                                            "Acquired"
+                                        ],
+                                        "ui:widget": "select"
+                                    },
+                                    "classification": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Temporary",
+                                            "Permanent",
+                                            "Progressive",
+                                            "Intermittent"
+                                        ],
+                                        "ui:widget": "select"
+                                    }
+                                }
+                            }
+                        },
+                        "mental_well_beings": {
+                            "type": "array",
+                            "ui:section": "Mental Wellbeing",
+                            "ui:component": "card-list",
+                            "ui:addButtonLabel": "Add Issue",
+                            "items": {
+                                "type": "object",
+                                "ui:cardTitle": "issue",
+                                "properties": {
+                                    "issue": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Anxiety",
+                                            "Depression",
+                                            "Stress",
+                                            "Other"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:allowCustom": true,
+                                        "ui:customField": "issue_custom"
+                                    },
+                                    "issue_custom": {
+                                        "type": "string",
+                                        "ui:visibleIf": {
+                                            "field": "issue",
+                                            "equals": "Other"
+                                        }
+                                    },
+                                    "medication": {
+                                        "type": "boolean",
+                                        "ui:widget": "toggle"
+                                    },
+                                    "formally_diagnosed": {
+                                        "type": "boolean",
+                                        "ui:widget": "toggle"
+                                    },
+                                    "diagnosis_year": {
+                                        "type": "string",
+                                        "ui:widget": "select-year",
+                                        "ui:visibleIf": {
+                                            "field": "formally_diagnosed",
+                                            "equals": true
+                                        }
+                                    },
+                                    "diagnosis_month": {
+                                        "type": "string",
+                                        "enum": [
+                                            "January",
+                                            "February",
+                                            "March",
+                                            "April",
+                                            "May",
+                                            "June",
+                                            "July",
+                                            "August",
+                                            "September",
+                                            "October",
+                                            "November",
+                                            "December"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:visibleIf": {
+                                            "field": "formally_diagnosed",
+                                            "equals": true
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "vaccinations": {
+                            "type": "array",
+                            "ui:section": "Vaccinations",
+                            "ui:component": "card-list",
+                            "ui:addButtonLabel": "Add Vaccine",
+                            "items": {
+                                "type": "object",
+                                "ui:cardTitle": "vaccine",
+                                "properties": {
+                                    "vaccine": {
+                                        "type": "string",
+                                        "enum": [
+                                            "covid",
+                                            "polio",
+                                            "tetanus",
+                                            "measles",
+                                            "rubella",
+                                            "diphtheria",
+                                            "pertussis",
+                                            "hib",
+                                            "hepatitis_b",
+                                            "hepatitis_a",
+                                            "influenza",
+                                            "pneumococcal",
+                                            "rotavirus",
+                                            "varicella",
+                                            "meningococcal",
+                                            "hpv",
+                                            "yellow_fever",
+                                            "typhoid",
+                                            "rabies",
+                                            "japanese_encephalitis",
+                                            "cholera",
+                                            "smallpox",
+                                            "other"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:allowCustom": true,
+                                        "ui:customField": "vaccine_custom"
+                                    },
+                                    "vaccine_custom": {
+                                        "type": "string",
+                                        "ui:visibleIf": {
+                                            "field": "vaccine",
+                                            "equals": "other"
+                                        }
+                                    },
+                                    "vaccinationed_year": {
+                                        "type": "string",
+                                        "ui:widget": "select-year"
+                                    },
+                                    "vaccinationed_month": {
+                                        "type": "string",
+                                        "enum": [
+                                            "January",
+                                            "February",
+                                            "March",
+                                            "April",
+                                            "May",
+                                            "June",
+                                            "July",
+                                            "August",
+                                            "September",
+                                            "October",
+                                            "November",
+                                            "December"
+                                        ],
+                                        "ui:widget": "select"
+                                    },
+                                    "ever_affected": {
+                                        "type": "boolean",
+                                        "ui:widget": "toggle"
+                                    },
+                                    "affected_year": {
+                                        "type": "string",
+                                        "ui:widget": "select-year",
+                                        "ui:visibleIf": {
+                                            "field": "ever_affected",
+                                            "equals": true
+                                        }
+                                    },
+                                    "affected_month": {
+                                        "type": "string",
+                                        "enum": [
+                                            "January",
+                                            "February",
+                                            "March",
+                                            "April",
+                                            "May",
+                                            "June",
+                                            "July",
+                                            "August",
+                                            "September",
+                                            "October",
+                                            "November",
+                                            "December"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:visibleIf": {
+                                            "field": "ever_affected",
+                                            "equals": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "education": {
+                    "type": "array",
+                    "ui:tab": "education",
+                    "ui:component": "card-list",
+                    "ui:addButtonLabel": "Add Education",
+                    "items": {
+                        "type": "object",
+                        "ui:cardTitle": "institution_name",
+                        "properties": {
+                            "track": {
+                                "type": "string",
+                                "enum": [
+                                    "Academic",
+                                    "Vocational",
+                                    "Professional"
+                                ],
+                                "ui:widget": "select"
+                            },
+                            "education_type": {
+                                "type": "string",
+                                "enum": [
+                                    "Degree",
+                                    "Diploma",
+                                    "Certificate",
+                                    "License",
+                                    "Training",
+                                    "Other"
+                                ],
+                                "ui:widget": "select"
+                            },
+                            "education_level": {
+                                "type": "string",
+                                "enum": [
+                                    "ECD",
+                                    "Primary",
+                                    "Secondary",
+                                    "Higher_Secondary",
+                                    "Undergraduate",
+                                    "Graduate",
+                                    "Postgraduate",
+                                    "Doctorate",
+                                    "PostDoctorate",
+                                    "Vocational",
+                                    "Fellowship",
+                                    "Other"
+                                ],
+                                "ui:widget": "select"
+                            },
+                            "institution_name": {
+                                "type": "string",
+                                "enum": [
+                                    "NUST",
+                                    "APS",
+                                    "UET",
+                                    "AKES",
+                                    "NUCES-FAST",
+                                    "AKU",
+                                    "Add New"
+                                ],
+                                "ui:widget": "select",
+                                "ui:allowCustom": true,
+                                "ui:customField": "institution_custom"
+                            },
+                            "institution_custom": {
+                                "type": "string",
+                                "ui:visibleIf": {
+                                    "field": "institution_name",
+                                    "equals": "Add New"
+                                }
+                            },
+                            "grade": {
+                                "type": "string",
+                                "ui:widget": "text"
+                            },
+                            "year_from": {
+                                "type": "string",
+                                "ui:widget": "select-year"
+                            },
+                            "currently_studying": {
+                                "type": "boolean",
+                                "ui:widget": "toggle"
+                            },
+                            "year_to": {
+                                "type": "string",
+                                "ui:widget": "select-year",
+                                "ui:visibleIf": {
+                                    "field": "currently_studying",
+                                    "equals": false
+                                }
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": [
+                                    "Completed",
+                                    "Ongoing",
+                                    "Dropped",
+                                    "Other"
+                                ],
+                                "ui:widget": "select"
+                            },
+                            "scholarship_availed": {
+                                "type": "boolean",
+                                "ui:widget": "toggle"
+                            },
+                            "scholarship_aid": {
+                                "type": "object",
+                                "ui:visibleIf": {
+                                    "field": "scholarship_availed",
+                                    "equals": true
+                                },
+                                "properties": {
+                                    "funding_type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "AKDN",
+                                            "WelfareBoard",
+                                            "Government",
+                                            "Private",
+                                            "Other"
+                                        ],
+                                        "ui:widget": "select"
+                                    },
+                                    "organization": {
+                                        "type": "string",
+                                        "enum": [
+                                            "AKES",
+                                            "AKF",
+                                            "Government",
+                                            "Private",
+                                            "Add New"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:allowCustom": true,
+                                        "ui:customField": "organization_custom"
+                                    },
+                                    "organization_custom": {
+                                        "type": "string",
+                                        "ui:visibleIf": {
+                                            "field": "scholarship_aid.organization",
+                                            "equals": "Add New"
+                                        }
+                                    },
+                                    "scholarship_name": {
+                                        "type": "string",
+                                        "ui:widget": "text"
+                                    },
+                                    "status": {
+                                        "type": "boolean",
+                                        "ui:widget": "toggle"
+                                    },
+                                    "coverage": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Full",
+                                            "Tuition",
+                                            "Accommodation",
+                                            "Stipend",
+                                            "Other"
+                                        ],
+                                        "ui:widget": "select"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "ui:widget": "number"
+                                    }
+                                }
+                            },
+                            "extra_tuition_availed": {
+                                "type": "boolean",
+                                "ui:widget": "toggle"
+                            },
+                            "extra_tuition": {
+                                "type": "object",
+                                "ui:visibleIf": {
+                                    "field": "extra_tuition_availed",
+                                    "equals": true
+                                },
+                                "properties": {
+                                    "organization": {
+                                        "type": "string",
+                                        "enum": [
+                                            "LEB",
+                                            "KIPS",
+                                            "Add New"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:allowCustom": true,
+                                        "ui:customField": "tuition_organization_custom"
+                                    },
+                                    "tuition_organization_custom": {
+                                        "type": "string",
+                                        "ui:visibleIf": {
+                                            "field": "extra_tuition.organization",
+                                            "equals": "Add New"
+                                        }
+                                    },
+                                    "location": {
+                                        "type": "string",
+                                        "ui:widget": "text"
+                                    },
+                                    "status": {
+                                        "type": "boolean",
+                                        "ui:widget": "toggle"
+                                    },
+                                    "mode": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Online",
+                                            "Offline",
+                                            "Hybrid"
+                                        ],
+                                        "ui:widget": "select"
+                                    },
+                                    "organization_type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "AKDN",
+                                            "Jamati Institution",
+                                            "Government",
+                                            "Private",
+                                            "Add New"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:allowCustom": true,
+                                        "ui:customField": "tuition_org_type_custom"
+                                    },
+                                    "tuition_org_type_custom": {
+                                        "type": "string",
+                                        "ui:visibleIf": {
+                                            "field": "extra_tuition.organization_type",
+                                            "equals": "Add New"
+                                        }
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "ui:widget": "number"
+                                    }
+                                }
+                            },
+                            "transport": {
+                                "type": "object",
+                                "properties": {
+                                    "mode": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Bus",
+                                            "Car",
+                                            "Train",
+                                            "Metro",
+                                            "Bike",
+                                            "Walk",
+                                            "Other"
+                                        ],
+                                        "ui:widget": "select"
+                                    },
+                                    "status": {
+                                        "type": "boolean",
+                                        "ui:widget": "toggle"
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Institute provided",
+                                            "Self",
+                                            "Private booking",
+                                            "Public transport",
+                                            "Sharing"
+                                        ],
+                                        "ui:widget": "select"
+                                    },
+                                    "amount": {
+                                        "type": "number",
+                                        "ui:widget": "number"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "residency": {
+                    "type": "object",
+                    "ui:tab": "residency",
+                    "ui:section": "Living Details",
+                    "ui:layout": "grid",
+                    "properties": {
+                        "living_status": {
+                            "type": "string",
+                            "enum": [
+                                "With Family",
+                                "Away from Family"
+                            ],
+                            "ui:widget": "select"
+                        },
+                        "purpose_of_stay": {
+                            "type": "string",
+                            "enum": [
+                                "Education",
+                                "Work",
+                                "Other"
+                            ],
+                            "ui:widget": "select",
+                            "ui:allowCustom": true,
+                            "ui:customField": "purpose_custom",
+                            "ui:visibleIf": {
+                                "field": "living_status",
+                                "equals": "Away from Family"
+                            }
+                        },
+                        "purpose_custom": {
+                            "type": "string",
+                            "ui:visibleIf": {
+                                "field": "purpose_of_stay",
+                                "equals": "Other"
+                            }
+                        },
+                        "residency": {
+                            "type": "object",
+                            "ui:visibleIf": {
+                                "field": "living_status",
+                                "equals": "Away from Family"
+                            },
+                            "properties": {
+                                "fields": {
+                                    "type": "object",
+                                    "ui:section": "Away Residancy",
+                                    "ui:layout": "grid",
+                                    "properties": {
+                                        "country": {
+                                            "type": "string",
+                                            "ui:widget": "geo_country_select"
+                                        },
+                                        "state_province": {
+                                            "type": "string",
+                                            "ui:widget": "geo_select",
+                                            "ui:dependsOn": "country"
+                                        },
+                                        "city_district": {
+                                            "type": "string",
+                                            "ui:widget": "geo_select",
+                                            "ui:dependsOn": "state_province"
+                                        },
+                                        "subdivision": {
+                                            "type": "string",
+                                            "ui:widget": "geo_select",
+                                            "ui:dependsOn": "city_district"
+                                        },
+                                        "locality": {
+                                            "type": "string",
+                                            "ui:widget": "geo_select",
+                                            "ui:dependsOn": "subdivision"
+                                        },
+                                        "street": {
+                                            "type": "string",
+                                            "ui:widget": "text"
+                                        },
+                                        "house": {
+                                            "type": "string",
+                                            "ui:widget": "text"
+                                        },
+                                        "years_in_area": {
+                                            "type": "number",
+                                            "ui:widget": "number"
+                                        },
+                                        "residency_type": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Owned",
+                                                "Rented",
+                                                "Other"
+                                            ],
+                                            "ui:widget": "select"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "community_engagement": {
+                    "type": "array",
+                    "ui:tab": "community_engagement",
+                    "ui:component": "card-list",
+                    "ui:addButtonLabel": "Add Engagement",
+                    "items": {
+                        "type": "object",
+                        "ui:cardTitle": "institution_name",
+                        "properties": {
+                            "institution_name": {
+                                "type": "string",
+                                "enum": [
+                                    "AKYSB",
+                                    "ITRREB",
+                                    "EPB",
+                                    "REC",
+                                    "Other"
+                                ],
+                                "ui:widget": "select",
+                                "ui:allowCustom": true,
+                                "ui:customField": "institution_custom"
+                            },
+                            "institution_custom": {
+                                "type": "string",
+                                "ui:visibleIf": {
+                                    "field": "institution_name",
+                                    "equals": "Other"
+                                }
+                            },
+                            "engagement_level": {
+                                "type": "string",
+                                "enum": [
+                                    "unit - jamat khana",
+                                    "local",
+                                    "regional",
+                                    "national",
+                                    "international"
+                                ],
+                                "ui:widget": "select"
+                            },
+                            "role": {
+                                "type": "string",
+                                "enum": [
+                                    "Member",
+                                    "Teacher",
+                                    "Mukhi",
+                                    "Kamirya",
+                                    "Director",
+                                    "Deputy Director",
+                                    "Coordinator",
+                                    "Secretary",
+                                    "Volunteer",
+                                    "Head",
+                                    "Chairperson",
+                                    "Other"
+                                ],
+                                "ui:widget": "select",
+                                "ui:allowCustom": true,
+                                "ui:customField": "role_custom"
+                            },
+                            "role_custom": {
+                                "type": "string",
+                                "ui:visibleIf": {
+                                    "field": "role",
+                                    "equals": "Other"
+                                }
+                            },
+                            "year_from": {
+                                "type": "string",
+                                "ui:widget": "select-year"
+                            },
+                            "curretly_serving": {
+                                "type": "boolean",
+                                "ui:widget": "toggle"
+                            },
+                            "year_to": {
+                                "type": "string",
+                                "ui:widget": "select-year",
+                                "ui:visibleIf": {
+                                    "field": "curretly_serving",
+                                    "equals": false
+                                }
+                            }
+                        }
+                    }
+                },
+                "income": {
+                    "type": "array",
+                    "ui:tab": "income",
+                    "ui:component": "card-list",
+                    "ui:addButtonLabel": "Add Income",
+                    "items": {
+                        "type": "object",
+                        "ui:cardTitle": "income_source",
+                        "properties": {
+                            "monthly_income": {
+                                "type": "string",
+                                "ui:widget": "number"
+                            },
+                            "income_source": {
+                                "type": "string",
+                                "enum": [
+                                    "Employment",
+                                    "Business",
+                                    "Pension",
+                                    "Self-employed",
+                                    "Investment",
+                                    "Other"
+                                ],
+                                "ui:widget": "select"
+                            }
+                        }
+                    }
+                },
+                "Professional": {
+                    "type": "array",
+                    "ui:tab": "Professional",
+                    "ui:component": "card-list",
+                    "ui:addButtonLabel": "Add Profession",
+                    "items": {
+                        "type": "object",
+                        "ui:cardTitle": "organization",
+                        "properties": {
+                            "organization": {
+                                "type": "string",
+                                "ui:widget": "text"
+                            },
+                            "role": {
+                                "type": "string",
+                                "ui:widget": "text"
+                            },
+                            "year_from": {
+                                "type": "string",
+                                "ui:widget": "select-year"
+                            },
+                            "curretly_serving": {
+                                "type": "boolean",
+                                "ui:widget": "toggle"
+                            },
+                            "year_to": {
+                                "type": "string",
+                                "ui:widget": "select-year",
+                                "ui:visibleIf": {
+                                    "field": "curretly_serving",
+                                    "equals": false
+                                }
+                            }
+                        }
+                    }
+                },
+                "religious_education": {
+                    "type": "object",
+                    "ui:tab": "religious_education",
+                    "properties": {
+                        "formal_religious_education": {
+                            "type": "array",
+                            "ui:section": "Formal Religious Education",
+                            "ui:component": "card-list",
+                            "ui:addButtonLabel": "Add Education",
+                            "items": {
+                                "type": "object",
+                                "ui:cardTitle": "institution_name",
+                                "properties": {
+                                    "institution_name": {
+                                        "type": "string",
+                                        "enum": [
+                                            "ITREB",
+                                            "Add New"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:allowCustom": true,
+                                        "ui:customField": "institution_custom"
+                                    },
+                                    "institution_custom": {
+                                        "type": "string",
+                                        "ui:visibleIf": {
+                                            "field": "institution_name",
+                                            "equals": "Add New"
+                                        }
+                                    },
+                                    "local_council": {
+                                        "type": "string",
+                                        "ui:widget": "text"
+                                    },
+                                    "unit_jamaat_khana": {
+                                        "type": "string",
+                                        "ui:widget": "text"
+                                    },
+                                    "grade": {
+                                        "type": "string",
+                                        "ui:widget": "text"
+                                    },
+                                    "year": {
+                                        "type": "string",
+                                        "ui:widget": "select-year"
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Completed",
+                                            "In Progress",
+                                            "Dropped Out"
+                                        ],
+                                        "ui:widget": "select"
+                                    }
+                                }
+                            }
+                        },
+                        "certifications": {
+                            "type": "array",
+                            "ui:section": "Certifications",
+                            "ui:component": "card-list",
+                            "ui:addButtonLabel": "Add Certification",
+                            "items": {
+                                "type": "object",
+                                "ui:cardTitle": "name",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "ui:widget": "text"
+                                    },
+                                    "institution": {
+                                        "type": "string",
+                                        "enum": [
+                                            "ITREB",
+                                            "Add New"
+                                        ],
+                                        "ui:widget": "select",
+                                        "ui:allowCustom": true,
+                                        "ui:customField": "cert_institution_custom"
+                                    },
+                                    "cert_institution_custom": {
+                                        "type": "string",
+                                        "ui:visibleIf": {
+                                            "field": "institution",
+                                            "equals": "Add New"
+                                        }
+                                    },
+                                    "institution_level": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Unit",
+                                            "Local",
+                                            "Regional",
+                                            "National",
+                                            "International"
+                                        ],
+                                        "ui:widget": "select"
+                                    },
+                                    "certification_level": {
+                                        "type": "string",
+                                        "ui:widget": "text"
+                                    },
+                                    "year": {
+                                        "type": "string",
+                                        "ui:widget": "select-year"
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "enum": [
+                                            "Completed",
+                                            "In Progress",
+                                            "Dropped Out"
+                                        ],
+                                        "ui:widget": "select"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "additionalProperties": false
+}

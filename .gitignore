@@ -1,0 +1,44 @@
+# Environments
+.env*
+!.env.example
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Node.js / Next.js
+node_modules/
+.next/
+out/
+build/
+dist/
+.vercel
+.turbo
+
+# Cloudflare / Wrangler
+.wrangler/
+.dev.vars
+
+# Databases
+*.sqlite
+*.db
+
+# macOS / OS Files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project Specific
+backend/diag.py
+backend/test_aiven.py
+backend/list_users.py
+backend/test_login.py
+
+AGENTS.md
+CLAUDE.md

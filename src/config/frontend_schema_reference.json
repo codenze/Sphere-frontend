@@ -1,0 +1,431 @@
+{
+  "family": {
+    "type": "entity",
+    "scope": "root",
+    "tabs": {
+      "basics": {
+        "label": "Basics",
+        "fields": [
+          {
+            "id": "family_name",
+            "binding": "basics.family_name",
+            "component": "text",
+            "props": { "label": "Family Name" },
+            "validation": { "required": true }
+          },
+          {
+            "id": "family_type",
+            "binding": "basics.family_type",
+            "component": "select",
+            "props": {
+              "label": "Family Type",
+              "options": ["Nuclear", "Joint", "Extended", "Other"]
+            }
+          },
+          {
+            "id": "number_of_members",
+            "binding": "basics.number_of_members",
+            "component": "number",
+            "props": { "label": "Number of Members" }
+          },
+          {
+            "id": "head_of_family",
+            "binding": "basics.head_of_family",
+            "component": "reference",
+            "props": {
+              "label": "Head of Family",
+              "entity": "member",
+              "dataSource": "/api/families/:id/members",
+              "labelKey": "first_name, last_name",
+              "valueKey": "member_id"
+            }
+          },
+          {
+            "id": "co_head_of_family",
+            "binding": "basics.co_head_of_family",
+            "component": "reference",
+            "props": {
+              "label": "Co-head of Family",
+              "entity": "member",
+              "dataSource": "/api/families/:id/members",
+              "labelKey": "first_name, last_name",
+              "valueKey": "member_id"
+            }
+          },
+          {
+            "id": "notes",
+            "binding": "basics.notes",
+            "component": "textarea",
+            "props": { "label": "Notes" }
+          }
+        ]
+      },
+      "residency": {
+        "label": "Residency",
+        "fields": [
+          {
+            "id": "address",
+            "binding": "residency.address",
+            "component": "text",
+            "props": { "label": "Address" }
+          },
+          {
+            "id": "country",
+            "binding": "residency.country",
+            "component": "select",
+            "props": { "label": "Country", "dataSource": "GEO_DATA.countries" },
+            "triggers": ["clear_state", "clear_city", "clear_area"]
+          },
+          {
+            "id": "state",
+            "binding": "residency.state",
+            "component": "select",
+            "props": { "label": "State", "dataSource": "GEO_DATA.states", "dependsOn": "country" },
+            "triggers": ["clear_city", "clear_area"]
+          },
+          {
+            "id": "city",
+            "binding": "residency.city",
+            "component": "select",
+            "props": { "label": "City", "dataSource": "GEO_DATA.cities", "dependsOn": ["country", "state"] },
+            "triggers": ["clear_area"]
+          },
+          {
+            "id": "area",
+            "binding": "residency.area",
+            "component": "select",
+            "props": { "label": "Area", "dataSource": "GEO_DATA.areas", "dependsOn": ["country", "state", "city"] }
+          },
+          {
+            "id": "zip",
+            "binding": "residency.zip",
+            "component": "text",
+            "props": { "label": "ZIP Code" }
+          },
+          {
+            "id": "years_in_area",
+            "binding": "residency.years_in_area",
+            "component": "number",
+            "props": { "label": "Years in Area" }
+          },
+          {
+            "id": "residency_type",
+            "binding": "residency.residency_type",
+            "component": "select",
+            "props": {
+              "label": "Residency Type",
+              "options": ["Owned", "Rented", "Other"]
+            }
+          }
+        ]
+      },
+      "background": {
+        "label": "Background",
+        "fields": [
+          {
+            "id": "nation",
+            "binding": "background.nation",
+            "component": "select",
+            "props": {
+              "label": "Nation",
+              "options": ["PK"]
+            }
+          },
+          {
+            "id": "region",
+            "binding": "background.region",
+            "component": "select",
+            "props": {
+              "label": "Region",
+              "options": ["ISR", "ICR", "LCR", "UCR", "GR", "HR", "IGR", "YPR"]
+            },
+            "triggers": ["clear_local"]
+          },
+          {
+            "id": "local",
+            "binding": "background.local",
+            "component": "select",
+            "props": {
+              "label": "Local Area",
+              "options": ["ISR-1", "ISR-2", "ICR-1", "LCR-1", "UCR-1", "GR-1", "HR-1", "IGR-1", "YPR-1"],
+              "dependsOn": "region",
+              "filterLogic": "StartsWith"
+            }
+          },
+          {
+            "id": "ethnic_group",
+            "binding": "background.ethnic_group",
+            "component": "text",
+            "props": { "label": "Ethnic Group" }
+          },
+          {
+            "id": "languages_spoken",
+            "binding": "background.languages_spoken",
+            "component": "array",
+            "props": { "label": "Languages Spoken" },
+            "item": {
+              "component": "text"
+            }
+          }
+        ]
+      },
+      "members": {
+        "label": "Members",
+        "type": "relation",
+        "relation": {
+          "entity": "member",
+          "mode": "nested",
+          "path": "/families/:familyId/members",
+          "ui": {
+            "display": "table",
+            "columns": [
+              { "field": "first_name", "label": "First Name" },
+              { "field": "last_name", "label": "Last Name" },
+              { "field": "gender", "label": "Gender" },
+              { "field": "age", "label": "Age", "calculation": "CurrentYear - DOB_Year" }
+            ],
+            "actions": [
+              { "type": "navigate", "label": "Add Member", "to": "/families/:familyId/members/create" },
+              { "type": "navigate", "label": "Edit", "to": "/families/:familyId/members/:memberId/bio" },
+              { "type": "navigate", "label": "View", "to": "/families/:familyId/members/:memberId" }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "member": {
+    "type": "entity",
+    "scope": "nested",
+    "parent": "family",
+    "tabs": {
+      "bio": {
+        "label": "Bio",
+        "fields": [
+          { "id": "first_name", "binding": "bio.first_name", "component": "text", "validation": { "required": true } },
+          { "id": "last_name", "binding": "bio.last_name", "component": "text", "validation": { "required": true } },
+          { "id": "dob", "binding": "bio.dob", "component": "date", "validation": { "required": true } },
+          {
+            "id": "gender",
+            "binding": "bio.gender",
+            "component": "select",
+            "props": { "options": ["Male", "Female", "Other"] }
+          },
+          {
+            "id": "identification_document",
+            "binding": "bio.identification_document",
+            "component": "select",
+            "props": { "options": ["Passport", "NIC", "Other"] }
+          },
+          { "id": "identification_number", "binding": "bio.identification_number", "component": "text", "validation": { "required": true } }
+        ]
+      },
+      "health": {
+        "label": "Health",
+        "fields": [
+          { "id": "age", "binding": "health.age", "component": "number" },
+          {
+            "id": "blood_group",
+            "binding": "health.blood_group",
+            "component": "select",
+            "props": { "options": ["A+","A-","B+","B-","AB+","AB-","O+","O-"] }
+          },
+          { "id": "height_cm", "binding": "health.height_cm", "component": "number" },
+          { "id": "weight_kg", "binding": "health.weight_kg", "component": "number" },
+          {
+            "id": "bmi",
+            "binding": "health.bmi",
+            "component": "calculated",
+            "calculation": { "type": "bmi", "formula": "weight_kg / ((height_cm/100) ^ 2)" }
+          },
+          { "id": "has_health_issue", "binding": "health.has_health_issue", "component": "boolean" },
+          {
+            "id": "diseases",
+            "binding": "health.diseases",
+            "component": "array",
+            "visibility": { "field": "has_health_issue", "equals": true },
+            "item": {
+              "fields": [
+                {
+                  "id": "condition_name",
+                  "component": "select",
+                  "props": { "options": ["Diabetes Type 1","Diabetes Type 2","Hypertension","Asthma","Cancer","Other"] }
+                },
+                {
+                  "id": "condition_status",
+                  "component": "select",
+                  "props": { "options": ["Mild","Moderate","Severe","Critical","Stable","Progressing"] }
+                },
+                { "id": "diagnosis_year", "component": "year" },
+                { "id": "diagnosis_month", "component": "month" },
+                { "id": "ongoing_medication", "component": "boolean" }
+              ]
+            }
+          },
+          { "id": "has_disability", "binding": "health.has_disability", "component": "boolean" },
+          {
+            "id": "disabilities",
+            "binding": "health.disabilities",
+            "component": "array",
+            "visibility": { "field": "has_disability", "equals": true },
+            "item": {
+              "fields": [
+                {
+                  "id": "category",
+                  "component": "select",
+                  "props": { "options": ["Physical","Visual","Hearing","Speech & Communication","Cognitive & Learning","Psychological","Neurological","Developmental","Multiple","Other"] }
+                },
+                { "id": "specific_disability", "component": "text" },
+                {
+                  "id": "type",
+                  "component": "select",
+                  "props": { "options": ["Congenital", "Acquired"] }
+                },
+                {
+                  "id": "classification",
+                  "component": "select",
+                  "props": { "options": ["Temporary","Permanent","Progressive","Intermittent"] }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "education": {
+        "label": "Education",
+        "component": "array",
+        "binding": "education",
+        "item": {
+          "fields": [
+            {
+              "id": "track",
+              "component": "select",
+              "props": { "options": ["Academic","Vocational","Professional"] }
+            },
+            {
+              "id": "education_type",
+              "component": "select",
+              "props": { "options": ["Degree","Diploma","Certificate","Training"] }
+            },
+            {
+              "id": "institution_name",
+              "component": "select",
+              "props": { "options": ["NUST","APS","AKU","Other"] }
+            },
+            { "id": "year_from", "component": "year" },
+            { "id": "currently_studying", "component": "boolean" },
+            {
+              "id": "year_to",
+              "component": "year",
+              "visibility": { "field": "currently_studying", "equals": false }
+            }
+          ]
+        }
+      },
+      "residency": {
+        "label": "Residency",
+        "fields": [
+          {
+            "id": "living_status",
+            "binding": "residency.living_status",
+            "component": "select",
+            "props": { "options": ["With Family","Away from Family"] }
+          },
+          {
+            "id": "purpose_of_stay",
+            "binding": "residency.purpose_of_stay",
+            "component": "select",
+            "props": { "options": ["Education","Work","Other"] },
+            "visibility": { "field": "living_status", "equals": "Away from Family" }
+          }
+        ]
+      },
+      "community_engagement": {
+        "label": "Community Engagement",
+        "component": "array",
+        "binding": "community_engagement",
+        "item": {
+          "fields": [
+            {
+              "id": "institution_name",
+              "component": "select",
+              "props": { "options": ["AKYSB","ITRREB","REC","Other"] }
+            },
+            {
+              "id": "role",
+              "component": "select",
+              "props": { "options": ["Member","Volunteer","Leader","Other"] }
+            },
+            { "id": "year_from", "component": "year" },
+            { "id": "currently_serving", "component": "boolean" }
+          ]
+        }
+      },
+      "income": {
+        "label": "Income",
+        "component": "array",
+        "binding": "income",
+        "item": {
+          "fields": [
+            { "id": "monthly_income", "component": "text" },
+            {
+              "id": "income_source",
+              "component": "select",
+              "props": { "options": ["Employment","Business","Investment","Other"] }
+            }
+          ]
+        }
+      },
+      "professional": {
+        "label": "Professional",
+        "component": "array",
+        "binding": "professional",
+        "item": {
+          "fields": [
+            { "id": "organization", "component": "text" },
+            { "id": "role", "component": "text" },
+            { "id": "year_from", "component": "year" },
+            { "id": "currently_serving", "component": "boolean" }
+          ]
+        }
+      },
+      "religious_education": {
+        "label": "Religious Education",
+        "fields": [
+          {
+            "id": "formal_religious_education",
+            "component": "array",
+            "binding": "religious_education.formal_religious_education",
+            "item": {
+              "fields": [
+                {
+                  "id": "institution_name",
+                  "component": "select",
+                  "props": { "options": ["ITREB","Other"] }
+                },
+                { "id": "grade", "component": "text" },
+                { "id": "year", "component": "year" }
+              ]
+            }
+          },
+          {
+            "id": "certifications",
+            "component": "array",
+            "binding": "religious_education.certifications",
+            "item": {
+              "fields": [
+                { "id": "name", "component": "text" },
+                {
+                  "id": "institution",
+                  "component": "select",
+                  "props": { "options": ["ITREB","Other"] }
+                },
+                { "id": "year", "component": "year" }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}
