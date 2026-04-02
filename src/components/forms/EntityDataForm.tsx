@@ -23,7 +23,7 @@ export function EntityDataForm({ entityType, id, memberId, tabId }: EntityDataFo
 
   // Memoize schema adaptation
   const adaptedNode = useMemo(() => {
-    let schemaRoot: any = UI_schema;
+    const schemaRoot: any = UI_schema;
     let tabSchemaRaw: any = null;
 
     if (entityType === "family") {

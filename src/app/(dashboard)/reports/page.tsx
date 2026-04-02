@@ -12,8 +12,10 @@ export default function ReportsPage() {
   const [data, setData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('demographics');
+  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
+    setHasMounted(true);
     const fetchReports = async () => {
       try {
         const token = localStorage.getItem("access_token");
@@ -37,7 +39,7 @@ export default function ReportsPage() {
     fetchReports();
   }, []);
 
-  if (isLoading) {
+  if (!hasMounted || isLoading) {
     return (
       <div className="p-12 text-center">
         <div className="animate-pulse flex flex-col items-center">
@@ -52,7 +54,7 @@ export default function ReportsPage() {
     { id: 'demographics', label: 'Demographics', icon: 'groups' },
     { id: 'education', label: 'Education', icon: 'school' },
     { id: 'health', label: 'Health', icon: 'favorite' },
-    { id: 'governance', label: 'Governance', icon: 'gavel' },
+    { id: 'governance', label: 'Community Sphere', icon: 'gavel' },
   ];
 
   return (
@@ -60,7 +62,7 @@ export default function ReportsPage() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-slate-100">
         <div>
           <nav className="flex items-center gap-2 text-[10px] text-slate-400 mb-2 font-black uppercase tracking-[0.2em]">
-            <span>Governance</span>
+            <span>Community Sphere</span>
             <span className="material-symbols-outlined text-[12px]">chevron_right</span>
             <span className="text-primary">Data Insights</span>
           </nav>

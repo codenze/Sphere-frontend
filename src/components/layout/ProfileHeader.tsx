@@ -60,14 +60,14 @@ export default function ProfileHeader() {
     <div className="relative" ref={menuRef}>
       <button 
         onClick={() => setIsMenuOpen(!isMenuOpen)}
-        className="flex items-center gap-3 ml-6 pl-6 border-l border-slate-100 hover:opacity-80 transition-all outline-none"
+        className="flex items-center space-x-3 pl-2 transition-all hover:opacity-80 active:scale-95 duration-150 outline-none"
       >
-        <div className="text-right">
-          <p className="text-xs font-bold text-primary leading-none">{userName}</p>
-          <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter mt-1">{userRole}</p>
+        <div className="text-right hidden sm:block">
+          <p className="text-xs font-bold text-blue-900 dark:text-blue-100 leading-none">{userName}</p>
+          <p className="text-[10px] text-slate-500 font-medium">{userRole}</p>
         </div>
-        <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-primary font-black text-xs shadow-inner">
-          {userName.charAt(0)}
+        <div className="p-1 text-slate-500">
+          <span className="material-symbols-outlined text-3xl">account_circle</span>
         </div>
       </button>
 

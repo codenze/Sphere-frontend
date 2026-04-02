@@ -93,7 +93,7 @@ export function DynamicFormRenderer({ schema = [], initialData, onChange, rootCo
     const handleSetVal = (v: any) => {
       // Avoid double-nesting arrays. If v is already an array, use it directly.
       const targetVal = (field.type === "array" && !Array.isArray(v)) ? [v].filter(Boolean) : v;
-      let patch = { [fieldId]: targetVal } as any;
+      const patch = { [fieldId]: targetVal } as any;
       
       // Generic cascading reset for all dependent fields at this level
       (levelFields || []).forEach((f: any) => {

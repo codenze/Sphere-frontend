@@ -1,5 +1,6 @@
 "use client";
 import Sidebar from "@/components/layout/Sidebar";
+import Header from "@/components/layout/Header";
 import { useEffect, useState } from "react";
 import { getApiUrl } from "@/utils/api";
 import { Suspense } from "react";
@@ -49,10 +50,11 @@ export default function DashboardLayout({
   return (
     <div className="flex min-h-screen">
       <Sidebar />
-      <div className="flex-1 flex flex-col min-h-screen relative">
-        <div className="w-full h-full flex flex-col">
+      <div className="flex-1 flex flex-col min-h-screen relative overflow-x-hidden">
+        <Header />
+        <main className="flex-1 overflow-y-auto">
           {children}
-        </div>
+        </main>
       </div>
       <Toaster position="bottom-right" />
     </div>

@@ -76,7 +76,7 @@ export default function EntityLayout({
           </div>
         </div>
 
-        <div className="flex space-x-8 border-b-0 overflow-x-auto no-scrollbar">
+        <div className="flex space-x-10 border-b-0 overflow-x-auto no-scrollbar">
           {tabs.map((tab) => {
             const tabHrefWithMode = mode === "view" ? `${tab.href}?mode=view` : tab.href;
             const isActive = pathname === tab.href || pathname.includes(tab.href);
@@ -84,10 +84,10 @@ export default function EntityLayout({
               <Link 
                 key={tab.id} 
                 href={tabHrefWithMode}
-                className={`pb-3 text-sm whitespace-nowrap font-bold transition-all border-b-2 ${
+                className={`pb-4 text-sm whitespace-nowrap font-black uppercase tracking-widest transition-all border-b-4 ${
                   isActive 
-                    ? "text-sky-700 border-sky-700" 
-                    : "text-slate-400 border-transparent hover:text-slate-600 hover:border-slate-300"
+                    ? "text-primary border-primary" 
+                    : "text-slate-400 border-transparent hover:text-slate-600"
                 }`}
               >
                 {tab.label}

@@ -2,7 +2,6 @@
 import React, { useState, useEffect } from "react";
 import { getApiUrl } from "@/utils/api";
 import Link from "next/link";
-import ProfileHeader from "@/components/layout/ProfileHeader";
 
 export default function Dashboard() {
   const [families, setFamilies] = useState<any[]>([]);
@@ -47,100 +46,111 @@ export default function Dashboard() {
   return (
     <main className="p-8 space-y-8 max-w-7xl mx-auto w-full font-sans">
       {/* Header */}
-      <div className="flex justify-between items-center">
+      <div className="flex justify-between items-end mb-4">
         <div>
-          <h2 className="text-3xl font-black text-primary tracking-tight">Registry Oversight</h2>
-          <p className="text-slate-500 text-sm font-medium mt-1">Real-time governance metrics and recent household activity.</p>
+          <h2 className="text-2xl font-extrabold text-primary tracking-tight">Unit Overview</h2>
+          <p className="text-on-surface-variant text-sm mt-1">Real-time status of family units and Community Sphere compliance.</p>
         </div>
-        <div className="flex items-center gap-4">
-          <ProfileHeader />
-        </div>
+        <button className="flex items-center space-x-2 bg-gradient-to-r from-primary to-primary-container text-white px-5 py-2.5 rounded-xl shadow-lg hover:shadow-xl active:scale-95 transition-all duration-150">
+          <span className="material-symbols-outlined">add</span>
+          <span className="font-bold text-sm">+ Add New Family</span>
+        </button>
       </div>
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Total Families */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 ring-1 ring-slate-100/50">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Total Families</p>
-          <h3 className="text-3xl font-black text-primary">{isLoading ? "..." : stats.total}</h3>
-          <div className="mt-4 flex items-center text-[10px] text-slate-400 font-bold uppercase tracking-tighter">
+        <div className="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-primary ring-1 ring-slate-100 flex flex-col justify-between">
+          <div>
+            <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Total Families</p>
+            <h3 className="text-3xl font-black text-primary">{isLoading ? "..." : stats.total}</h3>
+          </div>
+          <div className="mt-4 flex items-center text-[10px] text-slate-500 font-medium">
             <span className="material-symbols-outlined text-xs mr-1 text-primary">analytics</span>
             Gross Registry Units
           </div>
         </div>
 
         {/* Approved */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 ring-1 ring-slate-100/50">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Approved</p>
-          <h3 className="text-3xl font-black text-success">{isLoading ? "..." : stats.approved}</h3>
-          <div className="mt-4 flex items-center text-[10px] text-success font-bold uppercase tracking-tighter">
-            <span className="material-symbols-outlined text-xs mr-1">verified_user</span>
-            Authenticated entries
+        <div className="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-green-600 ring-1 ring-slate-100 flex flex-col justify-between">
+          <div>
+            <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Approved</p>
+            <h3 className="text-3xl font-black text-on-surface">{isLoading ? "..." : stats.approved}</h3>
+          </div>
+          <div className="mt-4 flex items-center">
+            <div className="w-full bg-slate-100 h-1 rounded-full overflow-hidden">
+              <div className="bg-green-600 h-full w-[84%]"></div>
+            </div>
+            <span className="ml-2 text-[10px] font-bold text-slate-600">84%</span>
           </div>
         </div>
 
         {/* Drafts */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 ring-1 ring-slate-100/50">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Drafts</p>
-          <h3 className="text-3xl font-black text-amber-600">{isLoading ? "..." : stats.drafts}</h3>
-          <div className="mt-4 flex items-center text-[10px] text-amber-600 font-bold uppercase tracking-tighter">
-            <span className="material-symbols-outlined text-xs mr-1">pending_actions</span>
-            Incomplete records
+        <div className="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-tertiary-fixed-dim ring-1 ring-slate-100 flex flex-col justify-between">
+          <div>
+            <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1">Drafts</p>
+            <h3 className="text-3xl font-black text-on-surface">{isLoading ? "..." : stats.drafts}</h3>
+          </div>
+          <div className="mt-4 flex items-center text-[10px] text-slate-500 font-medium">
+            <span className="material-symbols-outlined text-xs mr-1">edit_note</span>
+            Requires completion
           </div>
         </div>
 
         {/* Rejected */}
-        <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 ring-1 ring-slate-100/50">
-          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Rejected</p>
-          <h3 className="text-3xl font-black text-error">{isLoading ? "..." : stats.rejected}</h3>
-          <div className="mt-4 flex items-center text-[10px] text-error font-bold uppercase tracking-tighter">
-            <span className="material-symbols-outlined text-xs mr-1">report_problem</span>
-            Requires correction
+        <div className="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-l-4 border-error ring-1 ring-slate-100 flex flex-col justify-between">
+          <div>
+            <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-1 text-error">Rejected</p>
+            <h3 className="text-3xl font-black text-on-surface">{isLoading ? "..." : stats.rejected}</h3>
+          </div>
+          <div className="mt-4 flex items-center text-[10px] text-error font-bold">
+            <span className="material-symbols-outlined text-xs mr-1">warning</span>
+            Immediate action needed
           </div>
         </div>
       </div>
 
       {/* Recent Activity */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-          <h4 className="text-lg font-black text-on-surface flex items-center">
-            <span className="material-symbols-outlined mr-2 text-primary">history</span>
+        <div className="flex items-center justify-between mb-2">
+          <h4 className="text-lg font-bold text-primary flex items-center">
+            <span className="material-symbols-outlined mr-2">history</span>
             Recent Activity
           </h4>
-          <Link href="/families" className="text-[10px] font-black text-primary uppercase tracking-widest hover:underline">View Master Registry</Link>
+          <Link href="/families" className="text-xs font-bold text-primary-container hover:underline">View All</Link>
         </div>
 
         <div className="grid grid-cols-1 gap-3">
           {isLoading ? (
-            <div className="py-12 text-center text-sm font-bold text-slate-300 animate-pulse uppercase tracking-widest">Synchronizing activity feed...</div>
+            <div className="py-12 text-center text-sm font-bold text-on-surface-variant animate-pulse uppercase tracking-widest">Synchronizing activity feed...</div>
           ) : recentActivity.length === 0 ? (
-            <div className="py-12 text-center text-sm font-bold text-slate-300 uppercase tracking-widest">No recent registry updates found.</div>
+            <div className="py-12 text-center text-sm font-bold text-on-surface-variant uppercase tracking-widest">No recent registry updates found.</div>
           ) : (
             recentActivity.map((f: any) => {
               const head = f.members?.find((m: any) => m.is_head);
               const headName = head ? head.full_name : "Unnamed Family";
-              const statusColor = f.status === 'APPROVED' ? 'text-success' : f.status === 'REJECTED' ? 'text-error' : 'text-amber-600';
+              const statusColor = f.status === 'APPROVED' ? 'bg-green-100 text-green-800' : f.status === 'REJECTED' ? 'bg-error-container text-on-error-container' : 'bg-tertiary-fixed text-on-tertiary-fixed-variant';
 
               return (
-                <div key={f.id} className="bg-white rounded-xl p-4 shadow-sm border border-slate-50 flex items-center justify-between group hover:border-primary/20 transition-all">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-primary font-bold shadow-inner">
-                      {headName.charAt(0)}
+                <div key={f.id} className="bg-surface-container-lowest rounded-xl p-5 shadow-sm ring-1 ring-slate-100 group hover:ring-primary-fixed transition-all duration-200">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <div className="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center">
+                        <span className="material-symbols-outlined text-primary">family_restroom</span>
+                      </div>
+                      <div>
+                        <h5 className="font-bold text-on-surface tracking-tight">{headName}</h5>
+                        <p className="text-xs text-on-surface-variant">Modified {new Date(f.updated_at || f.created_at).toLocaleDateString()} • {f.family_code}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h5 className="text-sm font-bold text-on-surface tracking-tight">{headName}</h5>
-                      <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tighter">
-                        Updated {new Date(f.updated_at || f.created_at).toLocaleDateString()} • {f.family_code}
-                      </p>
+                    <div className="flex items-center space-x-6">
+                      <span className={`px-3 py-1 ${statusColor} text-[10px] font-black uppercase tracking-widest rounded-full`}>
+                        {f.status}
+                      </span>
+                      <Link href={`/families/${f.id}/basics?mode=view`} className="p-2 bg-surface-container-low text-primary-container rounded-lg opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span className="material-symbols-outlined text-xl">open_in_new</span>
+                      </Link>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-6">
-                    <span className={`text-[10px] font-black uppercase tracking-widest px-2 py-1 bg-slate-50 rounded-md ${statusColor}`}>
-                      {f.status}
-                    </span>
-                    <Link href={`/families/${f.id}/basics?mode=view`} className="p-2 text-slate-300 hover:text-primary transition-colors">
-                      <span className="material-symbols-outlined">open_in_new</span>
-                    </Link>
                   </div>
                 </div>
               );

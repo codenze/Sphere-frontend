@@ -8,7 +8,7 @@ import UI_schema from "@/config/UI_schema.json";
 export function adaptSchema(schemaNode: any, nodeId: string = "root"): any {
   if (!schemaNode || typeof schemaNode !== "object") return null;
 
-  let field = { ...schemaNode, id: nodeId };
+  const field = { ...schemaNode, id: nodeId };
 
   // 1. Standardize Component
   let comp = field["ui:component"] || field["ui:widget"] || field.component;

@@ -1,6 +1,0 @@
-name = "sphere-web"
-compatibility_date = "2024-04-01"
-pages_build_output_dir = ".next"
-
-[vars]
-NEXT_PUBLIC_API_URL = "https://sphere-api.your-subdomain.workers.dev"
